@@ -21,7 +21,7 @@ A machine-learning based battery health prediction system that estimates the Sta
 
 1.  **Clone the repository**:
     ```bash
-    git clone https://github.com/Mithun017/Battery-Health-Realtime-analysis.git
+    git clone https://github.com/shru2214/Battery-Health-Realtime-analysis.git
     cd Battery-Health-Realtime-analysis
     ```
 
