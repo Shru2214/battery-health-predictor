@@ -27,7 +27,7 @@ A machine-learning based battery health prediction system that estimates the Sta
 
 2.  **Install Dependencies**:
     ```bash
-    pip install pandas numpy scikit-learn flask flask-cors joblib requests
+    pip install pandas numpy scikit-learn flask flask-cors joblib requests psutil
     ```
 
 ## How to Run

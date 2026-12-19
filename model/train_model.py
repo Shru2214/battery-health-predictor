@@ -45,12 +45,16 @@ def load_and_process_data(filepath):
         print(f"Available columns: {df.columns.tolist()}")
         return None, None, None
 
-    # Calculate State of Health (SoH)
-    # SoH = (Current Capacity / Initial Capacity) * 100
-    # We assume the max capacity observed in the first few cycles is the initial capacity
-    # Or simply the max capacity in the dataset if it starts fresh.
-    initial_capacity = df['capacity'].max()
-    df['soh'] = (df['capacity'] / initial_capacity) * 100
+    # Calculate State of Health (SoH) relative to each battery's initial capacity.
+    if 'battery' in df.columns:
+        initial_capacity = df.groupby('battery')['capacity'].max()
+        df['soh'] = df.apply(
+            lambda row: (row['capacity'] / initial_capacity[row['battery']] * 100),
+            axis=1
+        )
+    else:
+        initial_capacity = df['capacity'].max()
+        df['soh'] = (df['capacity'] / initial_capacity) * 100
     
     print(f"Initial Capacity determined as: {initial_capacity}")
 
