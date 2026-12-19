@@ -4,9 +4,11 @@ import joblib
 import pandas as pd
 import os
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder='../static')
 CORS(app)
-
+@app.route('/')
+def home():
+    return app.send_static_file('index.html')
 # Load the model
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, '../model/battery_model.pkl')

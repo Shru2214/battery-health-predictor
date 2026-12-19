@@ -1,8 +1,20 @@
+
+# Python cache files
 __pycache__/
 *.pyc
-.DS_Store
+
+# Virtual environments
 venv/
 env/
+.venv/
+
+# Environment and editor files
+.env
 .vscode/
+.DS_Store
+
+# Dataset
 data/
+
+# Trained ML model
 model/battery_model.pkl
